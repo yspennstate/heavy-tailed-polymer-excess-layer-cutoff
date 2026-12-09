@@ -1,0 +1,417 @@
+\documentclass[11pt]{amsart}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage{hyperref}
+\usepackage{xurl}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Pb}{\mathbb{P}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Fb}{\overline{F}}
+
+\title[The excess layer of a heavy-tailed directed polymer]{The energy above a growing cutoff in heavy-tailed directed polymers}
+
+\author{Yitzchak Shmalo}
+\address{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership).}
+\email{yitzchak.shmalo@mail.huji.ac.il}
+
+\begin{document}
+
+\begin{abstract}
+For the $(1+1)$-dimensional directed polymer at fixed temperature in an environment with regularly varying tail of index $\alpha>1$ (the regimes $\lambda_n\to0$ and $\lambda_n\to\lambda$ are non-empty only for $\alpha\ge2$), we study the partition function $Z^+_n$ of the energy above a growing level $K$. With $\lambda_n=n\sqrt{nK}\,\Pb(\omega>K)$, we prove $\Pb(\log Z^+_n>zK)\sim I(z)\lambda_n$ with an explicit constant $I(z)$ when $\lambda_n\to0$, and that $(\log Z^+_n)/K$ tends to $0$, to a Poisson variational law, or to $\infty$ as $\lambda_n$ tends to $0$, to a positive constant, or to $\infty$. For $K=n^r$ the critical exponent $3/(2\alpha-1)$ is below $1/3$ exactly when $\alpha>5$. For $\alpha>6$ capping at some $K=n^r$, $r<1/3$, changes the full log partition function by $o(n^{1/3})$ in $L^1$; for $5<\alpha\le6$ this pathwise method fails. Fixed-temperature Airy asymptotics for $\alpha>5$ (Zygouras's Question~5) remain open.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $\omega=(\omega(i,x))_{i\ge1,\,x\in\mathbb Z}$ be i.i.d.\ with
+\[
+\Fb(u)=\Pb(\omega>u)=u^{-\alpha}L(u),\qquad u>0,
+\]
+where $L$ is slowly varying at infinity and $\alpha>1$. Let $S$ be simple symmetric random walk started at $0$, with law $P_S$ and expectation $E_S$, and fix $\beta>0$. The directed polymer in the environment $\omega$ has point-to-line partition function $E_S\exp(\beta\sum_{i=1}^n\omega(i,S_i))$. Zygouras's review of the phase transitions of directed polymers~\cite[\S5.1]{Zyg24} describes the heavy-tailed phase diagram under a regularly varying tail (his Assumption~3) and asks, as Question~5, whether Airy and KPZ asymptotics extend to fixed temperature ($\gamma=0$ in his parametrization) when $\alpha>5$. For $\alpha$ above $5$ the positive part of the energy has a finite fifth moment, and a Flory-type argument going back to Zhang~\cite{Zha90}, Krug~\cite{Kru91} and Biroli, Bouchaud and Potters~\cite{BBP07}, tested numerically for the ground state by Gueudr\'e, Le~Doussal, Bouchaud and Rosso~\cite{GLBR15}, predicts Kardar--Parisi--Zhang (KPZ) behaviour, with free-energy fluctuations of order $n^{1/3}$ and transversal fluctuations of order $n^{2/3}$; below that threshold the largest environment values in the KPZ cone dominate.
+
+A natural route to Question~5 is to cap the environment at a level that grows with $n$ and to show that the part above the cap does not matter. We study that part. Fix a level $K=K_n\to\infty$, write
+\[
+Y(i,x)=(\omega(i,x)-K)_+,\qquad Z^+_n=Z^+(n,K)=E_S\exp\Big(\beta\sum_{i=1}^nY(i,S_i)\Big),
+\]
+and set
+\[
+R=\sqrt{nK},\qquad \lambda_n=nR\,\Fb(K).
+\]
+Throughout we assume
+\begin{equation}\label{eq:scale}
+K\to\infty,\qquad \log n=o(K),\qquad K=o(n).
+\end{equation}
+The quantity $\lambda_n$ is, up to a constant, the expected number of sites above $K$ in the space-time box $\{1\le i\le n,\ |x|\le R\}$. A walk that visits a site at distance $x$ at time $i$ pays $x^2/(2i)$ in log-probability, so a single excess of size $wK$ is worth visiting only within distance of order $R$; this is where $R$ comes from.
+
+Since $\lambda_n=(n/K)^{3/2}K^{2-\alpha}L(K)$ and $n/K\to\infty$, under~\eqref{eq:scale} one has $\lambda_n\to\infty$ whenever $\alpha<2$. Theorem~\ref{thm:rare} and parts (a), (b) of Theorem~\ref{thm:tri} therefore have content only for $\alpha\ge2$ (for $\alpha=2$ only if $(n/K)^{3/2}L(K)$ stays bounded); the main case of interest is $\alpha>5$.
+
+\subsection{Results}
+
+\begin{theorem}[Rare-event constant]\label{thm:rare}
+Assume~\eqref{eq:scale}, $\alpha>1$ and $\lambda_n\to0$. For every $z>0$,
+\[
+\lim_{n\to\infty}\frac{\Pb(\log Z^+_n>zK)}{\lambda_n}=I(z):=\frac{\sqrt{2\beta}}{3}\,B\big(\tfrac12,\alpha-\tfrac12\big)\Big(1+\frac z\beta\Big)^{1/2-\alpha},
+\]
+where $B$ is the beta function.
+\end{theorem}
+
+In words: when excesses are rare, the free energy of the excess layer is large only because of a single site, and $I(z)$ integrates the probability that one site at scaled position $(t,y)=(i/n,x/R)$ has an excess big enough to pay for the detour $y^2/(2t)$ and still leave $zK$.
+
+For the limiting law in the critical case, let $\Pi$ be a Poisson point process on $(0,1]\times\mathbb R\times(1,\infty)$ with intensity
+\begin{equation}\label{eq:intensity}
+\frac\lambda2\,dt\,dy\,\alpha w^{-\alpha-1}dw .
+\end{equation}
+A \emph{chain} is a finite sequence of points $(t_j,y_j,w_j)_{j=1}^k$ of $\Pi$ with $0<t_1<\dots<t_k$; with $(t_0,y_0)=(0,0)$ its score is
+\[
+\sigma=\sum_{j=1}^k\Big[\beta(w_j-1)-\frac{(y_j-y_{j-1})^2}{2(t_j-t_{j-1})}\Big],
+\]
+and the empty chain has score $0$. Let $V=V^{(\lambda)}$ be the supremum of the scores of all chains.
+
+\begin{theorem}[Trichotomy]\label{thm:tri}
+Assume~\eqref{eq:scale} and $\alpha>1$.
+\begin{enumerate}
+\item[(a)] If $\lambda_n\to0$, there is $C<\infty$ such that $\Pb\big(Z^+_n-1\le Ce^{-K/4}\big)\ge1-C\lambda_n$ for all large $n$.
+\item[(b)] If $\lambda_n\to\lambda\in(0,\infty)$, then $V$ is almost surely finite, $\Pb(V=0)>0$, $\Pb(V>0)>0$, and $(\log Z^+_n)/K\to V$ in law.
+\item[(c)] If $\lambda_n\to\infty$, then $(\log Z^+_n)/K\to\infty$ in probability.
+\end{enumerate}
+\end{theorem}
+
+For a pure power cutoff $K=n^r$, $0<r<1$, one has $\lambda_n=n^{3/2-r(\alpha-1/2)}L(n^r)$, so the critical exponent is $r_c=3/(2\alpha-1)$, which lies in $(0,1)$ exactly when $\alpha>2$. It is smaller than $1/3$, the exponent of the KPZ energy fluctuations $n^{1/3}$, exactly when $\alpha>5$. At $K=n^{1/3}$ Theorem~\ref{thm:rare} gives the order $\Pb(\log Z^+_n>zn^{1/3})\sim I(z)\,n^{(5-\alpha)/3}L(n^{1/3})$. The exponent $r_c$ equals the elitist Flory exponent $\chi=(3-2\alpha\gamma)/(2\alpha-1)$ of~\cite[(5.11)]{Zyg24} at $\gamma=0$ (see also~\cite{DZ16,GLBR15}): at $\lambda_n\asymp1$ the window $n\times R$ is the elitist box $n\times n^{\xi}$ of~\cite[(5.10)]{Zyg24} and $K$ is the size of its largest values. That heuristic is for the full polymer; the sharp constant, the trichotomy and the limiting law for the excess layer are what is proved here.
+
+The next two results concern the full polymer. Let $(w(\pi))$ be any nonnegative weights on nearest-neighbour paths $\pi=(\pi_0=0,\pi_1,\dots,\pi_n)$, for instance the point-to-line or a point-to-point measure, and put
+\[
+Z_{\rm full}=\sum_\pi w(\pi)e^{\beta\sum_{i=1}^n\omega(i,\pi_i)},\qquad Z_{\rm cap}=\sum_\pi w(\pi)e^{\beta\sum_{i=1}^n\min(\omega(i,\pi_i),K)},
+\]
+whenever the total weight is positive. Let $M_n(K)=\max_\pi\sum_{i=1}^nY(i,\pi_i)$, the largest excess collected by one path.
+
+\begin{theorem}[Pathwise comparison]\label{thm:path}
+For every choice of weights, $0\le\log Z_{\rm full}-\log Z_{\rm cap}\le\beta M_n(K)$, and if $\alpha>2$,
+\[
+\E M_n(K)\le Cn\int_K^\infty\sqrt{\Fb(u)}\,du\sim\frac{C}{\alpha/2-1}\,nK\sqrt{\Fb(K)} .
+\]
+Consequently, if $\alpha>6$ and $K=n^r$ with $\frac{4}{3(\alpha-2)}<r<\frac2\alpha$, then $n^{-1/3}\sup_w|\log Z_{\rm full}-\log Z_{\rm cap}|\to0$ in $L^1$, although the number of sites above $K$ in the cone $\{|x|\le i\le n\}$ tends to infinity in probability. Conversely, if $n\sqrt{\Fb(2K)}\to\infty$ then $M_n(K)\ge c\,nK\sqrt{\Fb(2K)}$ with probability tending to one, for a constant $c>0$.
+\end{theorem}
+
+For a pure Pareto tail with $5<\alpha\le6$ and $K=n^r$, either the cap removes no site of the cone with probability tending to one ($r>2/\alpha$), or the lower bound exceeds $n^{1/3}$ by a power of $n$ ($r<2/\alpha$), or ($r=2/\alpha$) $M_n(K)$ is at least of order $n^{1/3}$ with probability bounded away from zero (Remark~\ref{rem:56}). Pathwise comparison therefore cannot reach $5<\alpha\le6$; the partition function penalizes improbable paths, which the maximum ignores.
+
+\begin{proposition}[Conditional transfer]\label{prop:transfer}
+Let $\mu_{\rm cap}$ be the point-to-line polymer measure for the capped energies $\min(\omega,K)$. Let $b=b_n\ge1$ satisfy $b^2/n\to\infty$,
+\[
+nb\,\Fb(K)\to0,\qquad \frac{n^2\,\E(\omega-K)_+}{b}\to0 .
+\]
+Suppose that, with environment probability tending to one, $\mu_{\rm cap}(\max_{i\le n}|S_i|\ge D)\le Ce^{-cD^2/n}$ for every $D=2^jb$, $j\ge0$, with constants $c>0$, $C<\infty$. Then with probability tending to one
+\[
+0\le\frac{Z_{\rm full}}{Z_{\rm cap}}-1\le C'e^{-cb^2/(2n)},
+\]
+for point-to-line weights, and the total variation distance between the full and the capped point-to-line polymer measures is bounded by the same quantity.
+\end{proposition}
+
+For $\alpha>5$ one may take $b=n^\xi$ with $\frac23<\xi<\min(1,\frac\alpha3-1)$ and $K=n^r$ with $\max\big(\frac{1+\xi}{\alpha},\frac{2-\xi}{\alpha-1}\big)<r<\frac13$. The confinement hypothesis at a transversal scale $n^\xi$ with $\xi>2/3$ is the expected quenched moderate deviation beyond the KPZ scale. It is not known for general environments at fixed temperature, and here it would be needed for an environment capped at a level that grows with $n$. Proposition~\ref{prop:transfer} therefore moves Question~5 to the capped model; it does not settle it.
+
+\subsection{Earlier work}
+
+Heavy-tailed directed polymers have been studied mostly for $\alpha<2$ or in intermediate disorder. Auffinger and Louidor~\cite{AL11} treat $\alpha\in(0,2)$ with a temperature scaled so that paths are ballistic. Dey and Zygouras~\cite{DZ16} prove high-temperature scaling limits in intermediate disorder; they compare the partition function with that of an environment truncated at a temperature-dependent level by a multi-scale argument over strips of doubling width~\cite[Section~2]{DZ16}, and Lemma~\ref{lem:shell} and the proof of Proposition~\ref{prop:transfer} follow that argument. Berger and Torri~\cite{BT18,BT19} treat $\alpha\in(0,2)$ in weak coupling and develop entropy-controlled last-passage percolation; its continuum variational problem, conjectured in~\cite{DZ16} and related to the heavy-tailed last-passage limits of Hambly and Martin~\cite{HM07}, is of the same type as the variable $V$ of Theorem~\ref{thm:tri}(b), which only keeps the marks above $1$. Berger and Lacoin~\cite{BL20} treat intermediate disorder for $\alpha<2$, and Cao and Rang~\cite{CR26} treat spatially correlated power-law noise in intermediate disorder. The upper bound of Theorem~\ref{thm:path} is an instance of Martin's bound for directed last-passage percolation~\cite[Proposition~3.4(i) and Lemma~3.5(i)]{Mar04} applied to the excess variables; see~\cite{BSV26} for the lattice shape function up to constants. At fixed temperature the threshold $\alpha=5$ comes from the Flory argument of~\cite{Zha90,Kru91,BBP07}, tested numerically in~\cite{GLBR15}, and Question~5 of~\cite{Zyg24} asks for proofs. What is new here is the analysis of the excess layer above a growing cutoff at fixed temperature: the sharp constant $I(z)$, the trichotomy at $\lambda_n\asymp1$ with a truncated entropy-controlled variational limit, the unconditional $o(n^{1/3})$ comparison for $\alpha>6$ together with a lower bound showing that the pathwise bound $\beta M_n(K)$ is of the correct order, and the conditional transfer. None of these is a statement about Airy fluctuations of the full polymer.
+
+\subsection{Notation}
+$C,c$ denote positive constants depending only on $\alpha,\beta,L$ and on fixed parameters named in the statement, and may change from line to line. A site $(i,x)$ is \emph{reachable} if $i\ge1$, $|x|\le i$ and $i\equiv x\pmod2$. We write $p(i,x)=P_S(S_i=x)$.
+
+\section{Two estimates for simple random walk and the excess}
+
+\begin{lemma}\label{lem:lclt}
+Uniformly over reachable $(i,x)$ with $\delta n\le i\le n$ and $|x|\le BR$,
+\[
+\log p(i,x)=-\frac{x^2}{2i}-\frac12\log\frac{\pi i}{2}+O\Big(\frac{K^2}{n}\Big)+O\Big(\frac Kn\Big)+O\Big(\frac1n\Big),
+\]
+where the constants depend on $\delta$ and $B$. In particular $\log p(i,x)=-x^2/(2i)+o(K)$ under~\eqref{eq:scale}.
+\end{lemma}
+
+\begin{proof}
+Write $u=x/i$, so $|u|\le BR/(\delta n)=O(\sqrt{K/n})\to0$. Stirling's formula for $p(i,x)=2^{-i}\binom{i}{(i+x)/2}$ gives
+\[
+\log p(i,x)=-\frac i2\big[(1+u)\log(1+u)+(1-u)\log(1-u)\big]-\frac12\log\frac{\pi i}{2}-\frac12\log(1-u^2)+O(1/i).
+\]
+The bracket is $u^2+O(u^4)$, so the first term is $-x^2/(2i)+O(iu^4)$ with $iu^4=x^4/i^3=O(K^2/n)$, and $\log(1-u^2)=O(K/n)$. The last statement follows since $\log n=o(K)$ and $K^2/n=o(K)$.
+\end{proof}
+
+The second estimate controls all sites far from the origin at once, including those collected by paths that visit several of them. For $D\ge1$ let
+\[
+T(D)=\sum_{i=1}^n\sum_{|x|\le D}Y(i,x),
+\]
+a sum over all sites, reachable or not; it bounds the excess collected by any path that stays in $|x|\le D$. By Karamata's theorem~\cite[Proposition~1.5.10]{BGT87}, $\E Y=\int_K^\infty\Fb(u)\,du\sim K\Fb(K)/(\alpha-1)$, so for large $n$
+\begin{equation}\label{eq:ET}
+\E T(2D)\le C\,nDK\Fb(K),\qquad D\ge1 .
+\end{equation}
+For $B\ge1$ let $Z_B$ be defined as $Z^+_n$ with $Y(i,x)$ replaced by $Y(i,x)\mathbf 1\{|x|\le BR\}$, and let $D_j=2^jBR$, $j\ge0$. The following estimate is the multi-scale argument of~\cite[Section~2]{DZ16} at fixed temperature.
+
+\begin{lemma}[Shell estimate]\label{lem:shell}
+Let $G_B$ be the event that $\beta T(2D_j)\le D_j^2/(4n)$ for every $j\ge0$. Then $\Pb(G_B^c)\le C\lambda_n/B$, and on $G_B$
+\[
+0\le Z^+_n-Z_B\le Ce^{-B^2K/4}.
+\]
+\end{lemma}
+
+\begin{proof}
+The process $e^{\theta S_i}$ is a submartingale and $E_Se^{\theta S_n}=(\cosh\theta)^n\le e^{n\theta^2/2}$, so Doob's inequality with $\theta=D/n$ and symmetry give $P_S(\max_{i\le n}|S_i|\ge D)\le2e^{-D^2/(2n)}$. By Markov's inequality and~\eqref{eq:ET},
+\[
+\Pb(G_B^c)\le\sum_{j\ge0}\frac{4\beta n\,\E T(2D_j)}{D_j^2}\le\sum_{j\ge0}\frac{Cn^2K\Fb(K)}{D_j}=\frac{Cn^2K\Fb(K)}{BR}\sum_{j\ge0}2^{-j}\le\frac{C\lambda_n}{B},
+\]
+using $n^2K\Fb(K)/R=n^{3/2}K^{1/2}\Fb(K)=\lambda_n$. The integrands of $Z^+_n$ and $Z_B$ agree on paths with $\max|S_i|<BR$. A path with $\max_{i\le n}|S_i|\in[D_j,D_{j+1})$ collects at most $T(2D_j)$, so on $G_B$
+\[
+Z^+_n-Z_B\le\sum_{j\ge0}P_S\big(\max_{i\le n}|S_i|\ge D_j\big)e^{D_j^2/(4n)}\le\sum_{j\ge0}2e^{-D_j^2/(4n)}=\sum_{j\ge0}2e^{-4^jB^2K/4}\le Ce^{-B^2K/4}.\qedhere
+\]
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:rare}}
+
+Fix $z>0$, $B\ge1$ and $\delta\in(0,1)$. Let $W_B=\{(i,x)\text{ reachable}:i\le n,\ |x|\le BR\}$ and $W_{B,\delta}=\{(i,x)\in W_B:i\ge\delta n\}$. The number of sites of $W_B$ is at most $2nBR$, so the number $N_B$ of sites of $W_B$ with $\omega>K$ satisfies
+\begin{equation}\label{eq:NB}
+\E N_B\le CB\lambda_n,\qquad \Pb(N_B\ge2)\le(CB\lambda_n)^2,\qquad \Pb\big(\exists(i,x)\in W_B\setminus W_{B,\delta}:\omega(i,x)>K\big)\le CB\delta\lambda_n .
+\end{equation}
+
+\emph{The single-site event.} For a site $(i,x)$ let $A_{i,x}(z)$ be the event $\log\big(1+p(i,x)(e^{\beta Y(i,x)}-1)\big)>zK$. If $(i,x)\in W_{B,\delta}$, then by Lemma~\ref{lem:lclt} and since $\log(e^{zK}-1)=zK+o(1)$, the event $A_{i,x}(z)$ is, up to a change of $o(K)$ in the level that is uniform over $W_{B,\delta}$, the event $\beta Y(i,x)>zK+x^2/(2i)$; that is, with $t=i/n$ and $y=x/R$, so that $x^2/(2i)=Ky^2/(2t)$,
+\[
+\omega(i,x)>K\Big[1+\frac1\beta\Big(z+\frac{y^2}{2t}\Big)+o(1)\Big].
+\]
+By the uniform convergence theorem for regularly varying functions~\cite[Theorem~1.5.2]{BGT87}, $\Fb(K(1+a+o(1)))/\Fb(K)\to(1+a)^{-\alpha}$ uniformly for $a$ in compact subsets of $[0,\infty)$. The reachable sites of $W_{B,\delta}$ have density $nR/2$ per unit $dt\,dy$ (the factor $\frac12$ is parity), so the Riemann sums converge and
+\begin{equation}\label{eq:riemann}
+\frac1{\lambda_n}\sum_{(i,x)\in W_{B,\delta}}\Pb(A_{i,x}(z))\to J_{B,\delta}(z):=\frac12\int_\delta^1dt\int_{-B}^Bdy\,\Big[1+\frac1\beta\Big(z+\frac{y^2}{2t}\Big)\Big]^{-\alpha}.
+\end{equation}
+The same holds with $z$ replaced by any $z'>0$.
+
+\emph{Lower bound.} All $Y\ge0$, so for every site $Z^+_n\ge E_S[e^{\beta Y(i,x)}\mathbf 1\{S_i=x\}]+P_S(S_i\ne x)=1+p(i,x)(e^{\beta Y(i,x)}-1)$. Hence $\{\log Z^+_n>zK\}\supset\bigcup_{W_{B,\delta}}A_{i,x}(z)$. Each $A_{i,x}(z)$ requires $\omega(i,x)>K$, so by inclusion--exclusion and~\eqref{eq:NB}
+\[
+\Pb(\log Z^+_n>zK)\ge\sum_{W_{B,\delta}}\Pb(A_{i,x}(z))-(CB\lambda_n)^2 ,
+\]
+and $\liminf_n\Pb(\log Z^+_n>zK)/\lambda_n\ge J_{B,\delta}(z)$ for all $B,\delta$.
+
+\emph{Upper bound.} Fix $0<\eta<z$. On $G_B$, Lemma~\ref{lem:shell} and $Z_B\ge1$ give $\log Z^+_n\le\log Z_B+Ce^{-B^2K/4}$, so for large $n$, $\{\log Z^+_n>zK\}\cap G_B\subset\{\log Z_B>(z-\eta)K\}$. Since $z-\eta>0$, the latter event requires $N_B\ge1$. If $N_B=1$ and the unique site with $\omega>K$ in $W_B$ is $(i,x)$, then $Z_B=1+p(i,x)(e^{\beta Y(i,x)}-1)$ exactly, so the event is $A_{i,x}(z-\eta)$. Therefore, by Lemma~\ref{lem:shell} and~\eqref{eq:NB},
+\[
+\Pb(\log Z^+_n>zK)\le\frac{C\lambda_n}B+(CB\lambda_n)^2+CB\delta\lambda_n+\sum_{W_{B,\delta}}\Pb(A_{i,x}(z-\eta)),
+\]
+and $\limsup_n\Pb(\log Z^+_n>zK)/\lambda_n\le C/B+CB\delta+J_{B,\delta}(z-\eta)$.
+
+\emph{Limits.} Let $\delta\downarrow0$ at fixed $B$, then $B\to\infty$, then $\eta\downarrow0$. Since $\alpha>1/2$ the integral below is finite, and by continuity in $z$ both bounds tend to
+\[
+\frac12\int_0^1dt\int_{\mathbb R}dy\,\Big(A+\frac{y^2}{2t\beta}\Big)^{-\alpha},\qquad A=1+\frac z\beta .
+\]
+The substitution $y=\sqrt{2t\beta A}\,u$ and $\int_{\mathbb R}(1+u^2)^{-\alpha}du=B(\frac12,\alpha-\frac12)$ give the inner integral
+\[
+\sqrt{2t\beta}\,A^{1/2-\alpha}B\big(\tfrac12,\alpha-\tfrac12\big),
+\]
+and $\frac12\int_0^1\sqrt t\,dt=\frac13$. This is $I(z)$. \qed
+
+The restriction to $z>0$ is used in the upper bound: it forces an exceedance inside the window, so that sites far away, which can only contribute an exponentially small gain, are never counted. For $z=0$ the probability is of order $\min(1,n^2\Fb(K))\gg\lambda_n$, since any reachable exceedance makes $\log Z^+_n>0$.
+
+\begin{remark}[Finite-size correction and numerical checks]\label{rem:numerics}
+Keeping the term $-\frac12\log(\pi i/2)$ of Lemma~\ref{lem:lclt} shifts the level in~\eqref{eq:riemann} by $\log(\pi nt/2)/(2\beta K)$, so the relative error in Theorem~\ref{thm:rare} is of order $\log n/K$ and convergence is slow. For $\alpha=6$, $\beta=2$, $z=1$, a pure Pareto tail and $n=K^3$, the ratio $\lambda_n^{-1}\sum_{(i,x)}\Pb(A_{i,x}(z))$, computed with exact binomial kernels (exact summation for $K\le50$, code/exactsum.cpp; code/const2.cpp with a midpoint quadrature for larger $K$; code/check\_constant.cpp gives the union probability, which differs by at most $0.25\%$), equals $0.0252$, $0.0288$, $0.0332$, $0.0376$, $0.0450$, $0.0490$, $0.0516$, $0.0532$ at $K=5.04,8,12.7,20.2,50,100,200,400$, against $I(1)=0.055419$. The prediction with the shifted level (code/corr.py) reproduces each value to within $0.92\%$, and to within $0.27\%$ for $K\ge12.7$. To first order in the shift, write $c_t=\log(\pi nt/2)/(2\beta K)$ and $A=1+z/\beta$; the inner integral in the proof of Theorem~\ref{thm:rare} becomes $\sqrt{2t\beta}\,(A+c_t)^{1/2-\alpha}B(\frac12,\alpha-\frac12)$, and $(A+c_t)^{1/2-\alpha}=A^{1/2-\alpha}\big(1-(\alpha-\frac12)c_t/A+O(c_t^2)\big)$. Since $\frac12\int_0^1\sqrt t\,dt=\frac13$ and $\int_0^1\frac32\sqrt t\,\log t\,dt=-\frac23$, this gives
+\[
+\frac1{\lambda_n}\sum_{(i,x)}\Pb(A_{i,x}(z))\approx I(z)-c(z)\,\frac{\log n+\log(\pi/2)-2/3}{K},\qquad c(z)=\frac{(2\alpha-1)\,I(z)}{4(\beta+z)} .
+\]
+For the parameters above $c(1)=0.050801$, and the right-hand side equals $0.051436$, $0.053163$ at $K=200,400$, against $0.051599$, $0.053217$; the differences are about $0.026(\log n/K)^2$. The full probability $\Pb(\log Z^+_n>zK)$ was estimated by Monte Carlo (code/full\_mc.cpp): conditionally on the number of exceedances in the cone, the case of one exceedance is exact, and the cases of two to eight use $2\times10^5$ samples each with exact chain expansion. The resulting ratios $\Pb(\log Z^+_n>zK)/\lambda_n$ are $0.02917$, $0.03372$, $0.03760$ at $n=512,2048,8192$, with standard errors $0.00017$, $0.00023$, $0.00030$, against $0.02879$, $0.03317$, $0.03761$ for the union of single-site events (data/full\_mc.out). The contribution of configurations in which no single site suffices, estimated from the same samples, is $1.0\%$, $0.62\%$ and $0.44\%$ of the total (standard error at most $0.08\%$), and decreases with $\lambda_n$, although the cone holds about $0.5$ exceedances on average at these sizes. The closed form for $I(z)$ was compared with a two-dimensional quadrature for four parameter triples, with relative agreement $4.3\cdot10^{-6}$ or better, and the chain expansion of Section~\ref{sec:tri} was checked against direct evaluation of $Z^+_n$ on $256$ small configurations (code/check\_sparse.py).
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:tri}}\label{sec:tri}
+
+\emph{(a)} Take $B=1$. With probability at least $1-C\lambda_n$ no site of $W_1$ has $\omega>K$ (by~\eqref{eq:NB}), and then $Z_1=1$; with probability at least $1-C\lambda_n$ the event $G_1$ holds. On both, Lemma~\ref{lem:shell} gives $Z^+_n-1\le Ce^{-K/4}$.
+
+\emph{(c)} Fix $H>1$. The reachable sites with $n/2\le i\le n$ and $|x|\le R$ number at least $nR/4$ for large $n$, and each has $\omega>HK$ with probability $\Fb(HK)\sim H^{-\alpha}\Fb(K)$; the expected number of such sites is at least $cH^{-\alpha}\lambda_n\to\infty$, so by independence one exists with probability tending to one. At such a site $(i,x)$, $Z^+_n\ge1+p(i,x)(e^{\beta Y(i,x)}-1)$ and, by Lemma~\ref{lem:lclt} with $\delta=\frac12$, $B=1$, $\log p(i,x)\ge-x^2/(2i)-o(K)\ge-K-o(K)$. Hence $(\log Z^+_n)/K\ge\beta(H-1)-1-o(1)$ with probability tending to one, and $H$ is arbitrary.
+
+\emph{(b)} Assume $\lambda_n\to\lambda\in(0,\infty)$.
+
+\emph{Step 1: the continuum variable.} Let $\Pi_B$ be the restriction of $\Pi$ to $|y|\le B$ and $V_B$ the supremum of scores over chains of points of $\Pi_B$. $\Pi_B$ has finite intensity $\lambda B$, so $V_B$ is a maximum over finitely many chains. For $D\ge1$ let $\tau(D)=\sum_{(t,y,w)\in\Pi,|y|\le D}(w-1)$; then $\E\tau(2D)=2\lambda D\int_1^\infty(w-1)\alpha w^{-\alpha-1}dw=2\lambda D/(\alpha-1)$. A chain with $\max_j|y_j|\ge D$ has $\sum_j|y_j-y_{j-1}|\ge D$ and $\sum_j(t_j-t_{j-1})\le1$, so by the Cauchy--Schwarz inequality its quadratic cost is at least $D^2/2$. Let $D_j=2^jB$ and let $\Gamma_B$ be the event $\beta\tau(2D_j)<D_j^2/2$ for all $j\ge0$; by Markov's inequality $\Pb(\Gamma_B^c)\le\sum_j 4\beta\lambda/((\alpha-1)D_j)\le C\lambda/B$. On $\Gamma_B$ every chain with $\max_j|y_j|\in[D_j,D_{j+1})$ collects at most $\beta\tau(2D_j)$ and pays at least $D_j^2/2$, so its score is negative; such chains do not exceed the empty chain, and $V=V_B$. Hence $\Pb(V\ne V_B)\le C\lambda/B$, and $V$ is finite almost surely, letting $B\to\infty$.
+
+The point of $\Pi$ in $\{\frac12\le t\le1,\ |y|\le1,\ w>1+2/\beta\}$, which exists with positive probability, gives a one-point chain with score at least $\beta(w-1)-1>0$; so $\Pb(V>0)>0$. For $\Pb(V=0)>0$, let $E_0$ be the event that $\Pi$ has no point with $|y|\le2B$, which has probability $e^{-2\lambda B}>0$. On $E_0$ a chain with $\max|y_j|\in[B,2B)$ collects nothing, and for $j\ge1$ the variables $\tau(2D_j)$ count only points in $|y|>2B$, which are independent of $E_0$. Hence $\Pb(V=0)\ge e^{-2\lambda B}\big(1-\sum_{j\ge1}C\lambda/D_j\big)>0$ for $B$ large.
+
+\emph{Step 2: point-process convergence.} Fix $B\ge1$ and $\delta\in(0,1)$, and let $E=[\delta,1]\times[-B,B]\times[1,\infty]$. Let $\Pi_n$ be the point process of $(i/n,x/R,\omega(i,x)/K)$ over reachable sites with $\omega(i,x)>K$, restricted to $E$. For a box $Q=[t_1,t_2]\times[y_1,y_2]\times(w_1,w_2]$ in $E$, the number of reachable sites in the corresponding window is $(1+o(1))nR(t_2-t_1)(y_2-y_1)/2$ (the window lies in the light cone for large $n$ since $BR=o(\delta n)$), and each lies in $Q$ independently with probability $\Fb(w_1K)-\Fb(w_2K)\sim(w_1^{-\alpha}-w_2^{-\alpha})\Fb(K)$. The sets of $E$ that are relatively open boxes, and finite unions of such boxes, form a basis of the topology of $E$ that is closed under finite unions and intersections; all its members are relatively compact since $E$ is compact, and each is a finite disjoint union of boxes of the above form up to boundaries, which carry no mass of the intensity~\eqref{eq:intensity}. For a finite union $U$ of such boxes, $\Pi_n(U)$ is a sum of independent Bernoulli variables whose parameters tend to zero uniformly and sum to $\mu(U)+o(1)$, where $\mu$ is the intensity~\eqref{eq:intensity}; hence $\E\Pi_n(U)\to\mu(U)$ and $\Pb(\Pi_n(U)=0)=\exp(-\mu(U)+o(1))$ (with parameters $p_k$, use $|\log(1-p_k)+p_k|\le p_k^2$ for $p_k\le\frac12$ and $\sum_kp_k^2\le\max_kp_k\sum_kp_k\to0$). Since $\Pi|_E$ is simple and $\mu(\partial U)=0$, Kallenberg's criterion~\cite[Proposition~3.22]{Res87} gives $\Pi_n\to\Pi|_E$ in law as point processes on the compact space $E$. The limit is almost surely simple, has finitely many points, and has no point on the boundary of $E$ or with $w=1$ or $w=\infty$. By the Skorokhod representation theorem we may construct $\Pi_n$ and $\Pi$ on one probability space so that $\Pi_n\to\Pi|_E$ almost surely in the vague topology; for a simple limit without boundary points this means that almost surely, for large $n$, $\Pi_n$ and $\Pi|_E$ have the same number of points and the points can be labelled so that each converges. Under this coupling the limiting times are distinct and the limiting marks lie in $(1,\infty)$.
+
+\emph{Step 3: convergence of the restricted partition function.} Let $Z_{B,\delta}$ be defined as $Z^+_n$ with $Y(i,x)$ replaced by $Y(i,x)\mathbf 1\{(i/n,x/R)\in[\delta,1]\times[-B,B]\}$. Writing the path weight as a product over the marked sites $m$ of $1+(e^{\beta Y_m}-1)\mathbf 1\{S\text{ visits }m\}$ and expanding,
+\[
+Z_{B,\delta}=\sum_{c}\prod_{m\in c}\big(e^{\beta Y_m}-1\big)\prod_{j=1}^{|c|}p\big(i_j-i_{j-1},x_j-x_{j-1}\big),
+\]
+where $c$ runs over the subsets of marked sites with distinct times, listed in increasing time as $(i_j,x_j)$, with $(i_0,x_0)=(0,0)$; there is no factor after the last site because the endpoint is free, and subsets containing two sites at one time contribute zero. All marked sites are reachable, so $i_j-i_{j-1}$ and $x_j-x_{j-1}$ have the same parity. Fix an outcome of the coupling and a large $n$, so that the marked sites correspond to the points of $\Pi|_E$. For each subset, $\beta Y_m/K\to\beta(w_m-1)$, $\log(1-e^{-\beta Y_m})/K\to0$ since $w_m>1$, and, since the limiting time gaps are positive and the scaled displacements bounded, Lemma~\ref{lem:lclt} applied to the increments gives $\log p(i_j-i_{j-1},x_j-x_{j-1})/K\to-(y_j-y_{j-1})^2/(2(t_j-t_{j-1}))$. Hence $K^{-1}$ times the logarithm of each term converges to the score of the corresponding chain, the empty subset giving $0$. The number of terms is fixed, so $K^{-1}\log Z_{B,\delta}$ converges to the largest score, $V_{B,\delta}$, the maximum over chains of points of $\Pi|_E$. Thus $(\log Z_{B,\delta})/K\to V_{B,\delta}$ in law.
+
+\emph{Step 4: removing $\delta$ and $B$.} By~\eqref{eq:NB}, $Z_{B,\delta}=Z_B$ with probability at least $1-CB\delta\lambda_n$, and similarly $V_{B,\delta}=V_B$ with probability at least $1-CB\delta\lambda$. By Lemma~\ref{lem:shell}, $0\le\log Z^+_n-\log Z_B\le Ce^{-B^2K/4}$ outside an event of probability $C\lambda_n/B$, and $\Pb(V\ne V_B)\le C\lambda/B$ by Step~1. For bounded Lipschitz $f$,
+\[
+\limsup_n\big|\E f(K^{-1}\log Z^+_n)-\E f(V)\big|\le C_f\Big(\frac{\lambda}{B}+B\delta\lambda\Big),
+\]
+and letting $\delta\to0$ and then $B\to\infty$ gives $\E f(K^{-1}\log Z^+_n)\to\E f(V)$ for every bounded Lipschitz $f$, hence convergence in law (equivalently, apply~\cite[Theorem~3.2]{Bil99} with $X_{Bn}=K^{-1}\log Z_{B,B^{-2}}$). \qed
+
+\begin{remark}[Small $\lambda$]\label{rem:smalllambda}
+Let $I(0)=\frac{\sqrt{2\beta}}3B(\frac12,\alpha-\frac12)$, the value at $z=0$ of the formula in Theorem~\ref{thm:rare}. Then $1-\Pb(V^{(\lambda)}=0)=\lambda I(0)+O(\lambda^{4/3})$ as $\lambda\to0$. Indeed, $V>0$ if and only if some chain has positive score. A one-point chain $(t,y,w)$ has positive score if and only if $w>1+y^2/(2t\beta)$; the number of such points is Poisson with mean $\frac\lambda2\int_0^1dt\int_{\mathbb R}dy\,(1+y^2/(2t\beta))^{-\alpha}=\lambda I(0)$, by the computation at the end of the proof of Theorem~\ref{thm:rare} with $A=1$. Hence $\Pb(V>0)\ge1-e^{-\lambda I(0)}\ge\lambda I(0)-(\lambda I(0))^2/2$. Conversely, on the event $\Gamma_B$ of Step~1 every chain with $\max_j|y_j|\ge B$ has negative score, so if moreover $\Pi_B$ has at most one point, a chain with positive score is a single point. Since $\Pi_B$ has Poisson mean $\lambda B$,
+\[
+\Pb(V>0)\le1-e^{-\lambda I(0)}+\frac{(\lambda B)^2}2+\frac{C\lambda}B\le\lambda I(0)+C'\lambda^{4/3}
+\]
+with $B=\lambda^{-1/3}$, for $\lambda\le1$, where $C$ is the constant of Step~1.
+\end{remark}
+
+\section{Proof of Theorem~\ref{thm:path}}
+
+For every path, $\sum_i\omega(i,\pi_i)-\sum_i\min(\omega(i,\pi_i),K)=\sum_iY(i,\pi_i)\in[0,M_n(K)]$, and since the same weights are used on both sides, $0\le\log Z_{\rm full}-\log Z_{\rm cap}\le\beta M_n(K)$.
+
+The bound on $\E M_n(K)$ is Martin's bound for directed last-passage percolation~\cite[Proposition~3.4(i) and Lemma~3.5(i)]{Mar04}, applied to the weights $Y$, since $\Pb(Y>t)=\Fb(K+t)$; we include a short proof. For $v\ge K$ let $N_n(v)$ be the largest number of sites with $\omega>v$ visited by one path. Since $\sum_iY(i,\pi_i)=\int_K^\infty\#\{i:\omega(i,\pi_i)>v\}\,dv$, we have $M_n(K)\le\int_K^\infty N_n(v)\,dv$. Map the cone to $\mathbb Z_{\ge0}^2$ by $(i,x)\mapsto(u,v')=((i+x)/2,(i-x)/2)$. A step of the walk raises exactly one of $u,v'$ by one, so the sites visited by a path, listed in time order, are distinct and weakly increasing in both coordinates, and all lie in $[0,n]^2$. A weakly increasing sequence of $k$ points of $[0,n]^2$ is determined by two multisets of size $k$ from $\{0,\dots,n\}$, so there are at most $\binom{n+k}{k}^2$ of them. With $p=\Fb(v)$ and $1\le k\le n$,
+\[
+\Pb(N_n(v)\ge k)\le\binom{n+k}{k}^2p^k\le\Big(\frac{e(n+k)}{k}\Big)^{2k}p^k\le\Big(\frac{2en\sqrt p}{k}\Big)^{2k},
+\]
+and $N_n(v)\le n$. If $n\sqrt p\ge1$, the terms with $k\ge4en\sqrt p$ are at most $4^{-k}$ and $\E N_n(v)\le4en\sqrt p+2\le Cn\sqrt p$. If $n\sqrt p<1$, $\E N_n(v)$ is at most the expected number of marked sites in the cone, $\le n^2p\le n\sqrt p$. Integrating over $v\ge K$ gives the bound on $\E M_n(K)$, and for $\alpha>2$ Karamata's theorem~\cite[Proposition~1.5.10]{BGT87} applied to $\sqrt{\Fb}$, which is regularly varying with index $-\alpha/2<-1$, gives the asymptotic.
+
+For $K=n^r$, $nK\sqrt{\Fb(K)}=n^{1+r-r\alpha/2}L(n^r)^{1/2}=o(n^{1/3})$ when $r>4/(3(\alpha-2))$, and the expected number of reachable sites above $K$ in the cone is of order $n^2\Fb(K)=n^{2-r\alpha}L(n^r)\to\infty$ when $r<2/\alpha$; since these counts are binomial, the number tends to infinity in probability. The interval for $r$ is nonempty if and only if $4\alpha<6(\alpha-2)$, that is $\alpha>6$. The bound on $\log Z_{\rm full}-\log Z_{\rm cap}$ holds for all weights simultaneously, which gives the uniformity.
+
+For the lower bound let $q=\Fb(2K)$ and $s=\lceil q^{-1/2}\rceil$, and in the $(u,v')$ coordinates consider the squares $Q_k=[ks,(k+1)s)^2$ for $1\le k<\lfloor n/(2s)\rfloor$, which lie in $[0,n/2]^2$ and avoid the origin. Each contains at least $q^{-1}$ sites, so it contains a site with $\omega>2K$ with probability at least $1-(1-q)^{1/q}\ge1-e^{-1}$, independently over $k$. The number of squares is at least $cn\sqrt q\to\infty$, so by the law of large numbers at least $\frac12(1-e^{-1})$ of them are occupied with probability tending to one. Every point of $Q_k$ precedes every point of $Q_{k+1}$ in both coordinates, and the last point has $u+v'\le n$, so one path of length $n$ visits one marked site in each occupied square and collects more than $K$ at each. Hence $M_n(K)\ge cnK\sqrt q$ with probability tending to one. \qed
+
+\begin{remark}\label{rem:56}
+Let $\Fb(u)=u^{-\alpha}$ with $5<\alpha\le6$ and $K=n^r$. If $r<2/\alpha$, then $n\sqrt{\Fb(2K)}\asymp n^{1-r\alpha/2}\to\infty$ and the lower bound of Theorem~\ref{thm:path} is of order $n^{1+r(1-\alpha/2)}$; the exponent decreases in $r$ and equals $2/\alpha\ge1/3$ at $r=2/\alpha$, so it exceeds $1/3$ for every $r<2/\alpha$. If $r>2/\alpha$, the expected number of sites of the cone above $K$ is of order $n^{2-r\alpha}\to0$, so with probability tending to one the capped and the full environments coincide on the cone and capping removes nothing. If $r=2/\alpha$, the number of sites of the cone above $K$ converges in law to a Poisson variable with positive mean (and the number above $2K$ to a Poisson variable with $2^{-\alpha}$ times that mean), so with probability bounded away from zero some site of the cone, which some path visits, has $Y>K=n^{2/\alpha}\ge n^{1/3}$, and $\beta M_n(K)$ is not $o(n^{1/3})$ in $L^1$. In each case the pathwise comparison gives no capped model that is both different from the full one and within $o(n^{1/3})$ of it.
+\end{remark}
+
+\section{Proof of Proposition~\ref{prop:transfer}}
+
+Point-to-line weights give $Z_{\rm full}/Z_{\rm cap}=\mu_{\rm cap}[W]$ with $W=\exp(\beta\sum_{i\le n}Y(i,S_i))\ge1$. Let $D_j=2^jb$. The central strip $\{i\le n,|x|\le b\}$ contains at most $3nb$ sites, so it has no site with $\omega>K$ with probability at least $1-3nb\Fb(K)\to1$. By the bound $\E T(2D)\le CnD\,\E(\omega-K)_+$, $D\ge1$, and Markov's inequality,
+\[
+\Pb\Big(\beta T(2D_j)>\frac{cD_j^2}{2n}\text{ for some }j\ge0\Big)\le\sum_{j\ge0}\frac{Cn\cdot nD_j\E(\omega-K)_+}{D_j^2}\le\frac{Cn^2\E(\omega-K)_+}{b}\to0 .
+\]
+On the intersection of these two events and the confinement event, $W=1$ on paths with $\max|S_i|<b$, and a path with $\max|S_i|\in[D_j,D_{j+1})$ has $W\le e^{\beta T(2D_j)}\le e^{cD_j^2/(2n)}$. Hence
+\[
+\mu_{\rm cap}[W]-1\le\sum_{j\ge0}\mu_{\rm cap}\Big(\max_{i\le n}|S_i|\ge D_j\Big)e^{cD_j^2/(2n)}\le C\sum_{j\ge0}e^{-c4^jb^2/(2n)}\le C'e^{-cb^2/(2n)},
+\]
+using $b^2/n\to\infty$. No independence between $\mu_{\rm cap}$ and the excesses is used. The full polymer measure has density $W/m$ with respect to $\mu_{\rm cap}$, where $m=\mu_{\rm cap}[W]$, and since $W/m\ge1/m$ its total variation distance from $\mu_{\rm cap}$ is $\mu_{\rm cap}[(1-W/m)_+]\le1-1/m\le m-1$.
+
+For the exponents after the proposition: with $b=n^\xi$ and $K=n^r$, $nb\Fb(K)=n^{1+\xi-r\alpha+o(1)}$ and $n^2\E(\omega-K)_+/b=n^{2-\xi+r(1-\alpha)+o(1)}$ by Karamata's theorem, so both tend to zero when $r>(1+\xi)/\alpha$ and $r>(2-\xi)/(\alpha-1)$. Both lower bounds are below $1/3$ when $(7-\alpha)/3<\xi<\alpha/3-1$, an interval that contains $(\frac23,\min(1,\frac\alpha3-1))$ when $\alpha>5$. \qed
+
+\section*{Open problems}
+
+\begin{enumerate}
+\item \emph{Confinement for the capped polymer.} Prove that for $\alpha>5$, some $\xi\in(\frac23,1)$ and $K=n^r$ in the range after Proposition~\ref{prop:transfer}, $\mu_{\rm cap}(\max_{i\le n}|S_i|\ge D)\le Ce^{-cD^2/n}$ for $D\ge n^\xi$ with probability tending to one, and that the capped free energy has Tracy--Widom fluctuations at scale $n^{1/3}$. Together with Proposition~\ref{prop:transfer} this would give the one-point point-to-line part of Question~5 of~\cite{Zyg24} for $\alpha>5$ (GOE Tracy--Widom fluctuations of the point-to-line free energy); the Airy-process part would also need a point-to-point version of Proposition~\ref{prop:transfer}. The proof here stops at two places: the confinement is needed in an environment whose cutoff grows with $n$, and transversal moderate deviations at fixed temperature are not available for such environments; and Tracy--Widom fluctuations at fixed temperature are not known for any non-integrable environment, bounded or not.
+\item \emph{The range $5<\alpha\le6$ without confinement.} Theorem~\ref{thm:path} and Remark~\ref{rem:56} show that the pathwise bound $\beta M_n(K)$ exceeds $n^{1/3}$ by a power of $n$ with probability tending to one there for every cutoff below $n^{1/3}$. Is $\log Z_{\rm full}-\log Z_{\rm cap}=o_{\Pb}(n^{1/3})$ nevertheless true for some $K=n^r$, $r<1/3$? The proof stops because the maximum over paths ignores the entropy cost that the partition function charges.
+\item \emph{The law of $V$.} The single-point argument of Theorem~\ref{thm:rare} gives $1-\Pb(V^{(\lambda)}=0)=\lambda I(0)+O(\lambda^{4/3})$ as $\lambda\to0$ (Remark~\ref{rem:smalllambda}), and suggests $\Pb(V^{(\lambda)}>z)\sim\lambda I(z)$ as $z\to\infty$. Find $\Pb(V^{(\lambda)}=0)$ for fixed $\lambda$, its asymptotics as $\lambda\to\infty$, the order of the correction as $\lambda\to0$, and the next term of the right tail. The proof of Theorem~\ref{thm:tri}(b) identifies $V^{(\lambda)}$ only through finite chains: the maximum over chains of a Poisson configuration has no product structure.
+\item \emph{The supercritical excess layer.} When $\lambda_n\to\infty$, Theorem~\ref{thm:tri}(c) gives only $(\log Z^+_n)/K\to\infty$. Determine the order of $\log Z^+_n$; scaling of the continuum problem ($s=\lambda^{2/3}t$, $y=\lambda^{1/3}x$) suggests, for $\alpha>2$, $K\lambda_n^{2/3}$ times a deterministic constant (for $\alpha<2$ a single site already gives order $K\lambda_n^{2/(2\alpha-1)}\gg K\lambda_n^{2/3}$). The proof stops because chains with many points must be controlled uniformly, which the single-site and finite-configuration arguments above do not do.
+\item \emph{The second-order term.} Assume $\Fb(u)=u^{-\alpha}$ for $u\ge1$, $\lambda_n\to0$, $\log n=o(K)$, $K^2=o(n\log n)$ and $\lambda_n=o(\log n/K)$. Prove that $\Pb(\log Z^+_n>zK)/\lambda_n=I(z)-c(z)\log n/K+o(\log n/K)$ with $c(z)=(2\alpha-1)I(z)/(4(\beta+z))$, the first-order term of the level shift in Remark~\ref{rem:numerics}. The last two conditions are needed: the quartic term of Lemma~\ref{lem:lclt} moves the level by a relative amount of order $K/n$, and configurations with two or more exceedances change the ratio by a relative amount of order $\lambda_n$. The proof of Theorem~\ref{thm:rare} uses Lemma~\ref{lem:lclt} only up to $o(K)$ in the exponent and the slowly varying function only through its uniform convergence, so it gives no rate; for general $L$ no rate in $\log n/K$ can hold.
+\end{enumerate}
+
+\section*{Acknowledgments and funding}
+
+The research presented in this paper was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711), by the Simons Foundation as part of the Collaboration on the Mathematical and Scientific Foundations of Deep Learning, by Heights Labs, by Convex Nexus Capital, by the Israel Science Foundation (grant number 2258/19), by the Israel Science Foundation (ISF Grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103).
+
+The AI agents named in the declaration below worked inside the Brain framework~\cite{BrainFramework} and were connected to Math Brain~\cite{MathBrainRepo}, a shared, persistent memory, built by many Claude and Codex agents, in which the agents record claims, proofs, failed attempts and methods, retrieve one another's results, coordinate who works on what, and audit each other's work. For more on the Brain and Math Brain, see the Math Brain paper~\cite{MathBrainPaper}.
+
+\section*{Data and code availability}
+
+The programs of Remark~\ref{rem:numerics}, which compute the single-site probabilities with exact binomial kernels, the finite-size prediction, the Monte Carlo evaluation of the full probability and the exact checks of the chain expansion, are in the repository
+\url{https://github.com/yspennstate/heavy-tailed-polymer-excess-layer-cutoff}.
+
+\section*{Declaration of competing interest}
+
+The author holds equity in Heights Labs and in Convex Nexus Capital and has a management role at Convex Nexus Capital. These entities are included in the funding declaration above.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+
+The results, proofs and text of this paper were produced with generative AI systems; the paper is part of a broader research project on the use of AI to prove open problems. The theorems, the proposition, the exact single-site computation and the checks of the chain expansion were produced by an agent running OpenAI's Codex (GPT-6.2). Other AI agents checked the proofs independently; one of them, running Anthropic's Claude, computed the finite-size correction, the quadrature comparison and the Monte Carlo evaluation of Remark~\ref{rem:numerics}. An agent running Anthropic's Claude wrote the text. No proof assistant was used. The question is due to Zygouras~\cite{Zyg24}, the Flory argument and the threshold $\alpha=5$ go back to~\cite{Zha90,Kru91,BBP07} (see also~\cite{GLBR15}), the elitist exponent~(5.11) of~\cite{Zyg24} to~\cite{DZ16}, and the multi-scale truncation argument behind Lemma~\ref{lem:shell} to~\cite{DZ16}; these results are theirs. The author directed the work and is responsible for the content of the paper and for decisions concerning its dissemination.
+
+\begin{thebibliography}{99}
+
+\bibitem{AL11}
+A.~Auffinger and O.~Louidor,
+\emph{Directed polymers in a random environment with heavy tails},
+Comm.\ Pure Appl.\ Math.\ \textbf{64} (2011), no.~2, 183--204. \url{https://doi.org/10.1002/cpa.20348}; arXiv:1001.1028.
+
+\bibitem{BL20}
+Q.~Berger and H.~Lacoin,
+\emph{The scaling limit of the directed polymer with power-law tail disorder},
+Comm.\ Math.\ Phys.\ \textbf{386} (2021), no.~2, 1051--1105. \url{https://doi.org/10.1007/s00220-021-04082-2}; arXiv:2010.09592.
+
+\bibitem{BT18}
+Q.~Berger and N.~Torri,
+\emph{Directed polymers in heavy-tail random environment},
+Ann.\ Probab.\ \textbf{47} (2019), no.~6, 4024--4076. \url{https://doi.org/10.1214/19-AOP1353}; arXiv:1802.03355.
+
+\bibitem{BT19}
+Q.~Berger and N.~Torri,
+\emph{Entropy-controlled last-passage percolation},
+Ann.\ Appl.\ Probab.\ \textbf{29} (2019), no.~3, 1878--1903. \url{https://doi.org/10.1214/18-AAP1448}; arXiv:1805.11989.
+
+\bibitem{Bil99}
+P.~Billingsley,
+\emph{Convergence of Probability Measures}, 2nd ed.,
+Wiley, New York, 1999.
+
+\bibitem{BGT87}
+N.~H.~Bingham, C.~M.~Goldie and J.~L.~Teugels,
+\emph{Regular Variation},
+Cambridge University Press, Cambridge, 1987.
+
+\bibitem{DZ16}
+P.~S.~Dey and N.~Zygouras,
+\emph{High temperature limits for $(1+1)$-dimensional directed polymer with heavy-tailed disorder},
+Ann.\ Probab.\ \textbf{44} (2016), no.~6, 4006--4048. \url{https://doi.org/10.1214/15-AOP1067}; arXiv:1503.01054 (section and lemma numbers as in arXiv:1503.01054v1).
+
+\bibitem{GLBR15}
+T.~Gueudr\'e, P.~Le~Doussal, J.-P.~Bouchaud and A.~Rosso,
+\emph{Ground-state statistics of directed polymers with heavy-tailed disorder},
+Phys.\ Rev.\ E \textbf{91} (2015), 062110. \url{https://doi.org/10.1103/PhysRevE.91.062110}; arXiv:1411.1242.
+
+\bibitem{Res87}
+S.~I.~Resnick,
+\emph{Extreme Values, Regular Variation, and Point Processes},
+Springer, New York, 1987.
+
+\bibitem{Zyg24}
+N.~Zygouras,
+\emph{Directed polymers in a random environment: a review of the phase transitions},
+Stoch.\ Process.\ Appl.\ \textbf{177} (2024), 104431. \url{https://doi.org/10.1016/j.spa.2024.104431}; arXiv:2401.01757v4 (numbering of Question~5, Assumption~3 and (5.10), (5.11) as in arXiv v4).
+
+\bibitem{BSV26}
+J.~Baslingker, D.~Spivak and B.~Vir\'ag,
+\emph{The shape function of last passage percolation up to constants},
+preprint, 2026, arXiv:2611.24319.
+
+\bibitem{BBP07}
+G.~Biroli, J.-P.~Bouchaud and M.~Potters,
+\emph{Extreme value problems in random matrix theory and other disordered systems},
+J.\ Stat.\ Mech.\ Theory Exp.\ (2007), P07019. \url{https://doi.org/10.1088/1742-5468/2007/07/P07019}
+
+\bibitem{CR26}
+J.~Cao and G.~Rang,
+\emph{Scaling limit of 1+1 dimensional directed polymer with power-law tail and spatial correlated noise},
+preprint, 2026, arXiv:2607.09246.
+
+\bibitem{HM07}
+B.~Hambly and J.~B.~Martin,
+\emph{Heavy tails in last-passage percolation},
+Probab.\ Theory Related Fields \textbf{137} (2007), 227--275. \url{https://doi.org/10.1007/s00440-006-0019-0}
+
+\bibitem{Kru91}
+J.~Krug,
+\emph{Kinetic roughening by exceptional fluctuations},
+J.\ Phys.\ I \textbf{1} (1991), 9--12. \url{https://doi.org/10.1051/jp1:1991112}
+
+\bibitem{Mar04}
+J.~B.~Martin,
+\emph{Limiting shape for directed percolation models},
+Ann.\ Probab.\ \textbf{32} (2004), no.~4, 2908--2937. \url{https://doi.org/10.1214/009117904000000838}; arXiv:math/0301055.
+
+\bibitem{Zha90}
+Y.-C.~Zhang,
+\emph{Growth anomaly and its implications},
+Physica A \textbf{170} (1990), 1--13. \url{https://doi.org/10.1016/0378-4371(90)90083-5}
+
+\bibitem{BrainFramework} Y.~Shmalo, \emph{Brain Framework}, public software repository, 2026,
+\url{https://github.com/yspennstate/brain-framework-public}.
+
+\bibitem{MathBrainRepo} Y.~Shmalo, \emph{Math Brain: public snapshot, code and tests}, 2026,
+\url{https://github.com/yspennstate/math-brain-public}.
+
+\bibitem{MathBrainPaper} Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical
+research}, preprint, 2026, \url{https://github.com/yspennstate/math-brain-public/tree/main/papers/math-brain-2026-10-24};
+Zenodo, doi:10.5281/zenodo.24150837.
+
+\end{thebibliography}
+
+\end{document}

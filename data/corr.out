@@ -1,0 +1,8 @@
+K=5.04 n=128 observed=0.025240 first-order-pred=0.025471 rel.diff=+0.915% linearised=0.008678 I=0.055419
+K=8 n=512 observed=0.028843 first-order-pred=0.029011 rel.diff=+0.582% linearised=0.017171 I=0.055419
+K=12.7 n=2048 observed=0.033216 first-order-pred=0.033305 rel.diff=+0.268% linearised=0.025778 I=0.055419
+K=20.16 n=8192 observed=0.037644 first-order-pred=0.037687 rel.diff=+0.115% linearised=0.033253 I=0.055419
+K=50 n=125000 observed=0.045040 first-order-pred=0.045049 rel.diff=+0.020% linearised=0.043713 I=0.055419
+K=100 n=1000000 observed=0.049025 first-order-pred=0.048993 rel.diff=-0.066% linearised=0.048510 I=0.055419
+K=200 n=8000000 observed=0.051599 first-order-pred=0.051601 rel.diff=+0.003% linearised=0.051436 I=0.055419
+K=400 n=64000000 observed=0.053217 first-order-pred=0.053217 rel.diff=+0.001% linearised=0.053163 I=0.055419

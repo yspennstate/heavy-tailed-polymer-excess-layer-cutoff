@@ -1,0 +1,27 @@
+  n=512 k=2 P(N=k)=7.648e-02 P(E|k)=0.01454 P(single|k)=0.01429
+  n=512 k=3 P(N=k)=1.282e-02 P(E|k)=0.02333 P(single|k)=0.02226
+  n=512 k=4 P(N=k)=1.612e-03 P(E|k)=0.02967 P(single|k)=0.02811
+  n=512 k=5 P(N=k)=1.622e-04 P(E|k)=0.03855 P(single|k)=0.03560
+  n=512 k=6 P(N=k)=1.359e-05 P(E|k)=0.04609 P(single|k)=0.04229
+  n=512 k=7 P(N=k)=9.766e-07 P(E|k)=0.05391 P(single|k)=0.04818
+  n=512 k=8 P(N=k)=6.139e-08 P(E|k)=0.06388 P(single|k)=0.05577
+n=512 K=8.000 lambda=0.1250 mu=0.503  full/lambda=0.029171  singles-within-config/lambda=0.028881  union-of-singles/lambda=0.028792  (full-union)/lambda^2=0.002
+n=512  se(full)/lambda=0.000167  se(singles)/lambda=0.000166  (full-union)/lambda=+0.000379  (full-singles)/lambda=0.000290 +- 0.000023  multi-site share (full-singles)/full=0.995% +- 0.079%
+  n=2048 k=2 P(N=k)=7.598e-02 P(E|k)=0.01090 P(single|k)=0.01076
+  n=2048 k=3 P(N=k)=1.268e-02 P(E|k)=0.01591 P(single|k)=0.01564
+  n=2048 k=4 P(N=k)=1.588e-03 P(E|k)=0.02201 P(single|k)=0.02115
+  n=2048 k=5 P(N=k)=1.590e-04 P(E|k)=0.02699 P(single|k)=0.02552
+  n=2048 k=6 P(N=k)=1.327e-05 P(E|k)=0.03265 P(single|k)=0.03065
+  n=2048 k=7 P(N=k)=9.492e-07 P(E|k)=0.03891 P(single|k)=0.03610
+  n=2048 k=8 P(N=k)=5.941e-08 P(E|k)=0.04544 P(single|k)=0.04160
+n=2048 K=12.699 lambda=0.0787 mu=0.501  full/lambda=0.033722  singles-within-config/lambda=0.033513  union-of-singles/lambda=0.033173  (full-union)/lambda^2=0.003
+n=2048  se(full)/lambda=0.000229  se(singles)/lambda=0.000227  (full-union)/lambda=+0.000549  (full-singles)/lambda=0.000209 +- 0.000027  multi-site share (full-singles)/full=0.620% +- 0.080%
+  n=8192 k=2 P(N=k)=7.586e-02 P(E|k)=0.00741 P(single|k)=0.00736
+  n=8192 k=3 P(N=k)=1.265e-02 P(E|k)=0.01133 P(single|k)=0.01104
+  n=8192 k=4 P(N=k)=1.582e-03 P(E|k)=0.01550 P(single|k)=0.01510
+  n=8192 k=5 P(N=k)=1.582e-04 P(E|k)=0.01929 P(single|k)=0.01864
+  n=8192 k=6 P(N=k)=1.319e-05 P(E|k)=0.02322 P(single|k)=0.02206
+  n=8192 k=7 P(N=k)=9.424e-07 P(E|k)=0.02748 P(single|k)=0.02610
+  n=8192 k=8 P(N=k)=5.892e-08 P(E|k)=0.03086 P(single|k)=0.02903
+n=8192 K=20.159 lambda=0.0496 mu=0.500  full/lambda=0.037603  singles-within-config/lambda=0.037437  union-of-singles/lambda=0.037609  (full-union)/lambda^2=0.003
+n=8192  se(full)/lambda=0.000299  se(singles)/lambda=0.000298  (full-union)/lambda=-0.000006  (full-singles)/lambda=0.000166 +- 0.000026  multi-site share (full-singles)/full=0.440% +- 0.069%

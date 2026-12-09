@@ -1,0 +1,5 @@
+K=5.04 n=128 lambda=1.9843e-01 exact_sum/lambda=0.025240 union/lambda=0.025177 (sum-union)/sum=0.2499%
+K=8 n=512 lambda=1.2500e-01 exact_sum/lambda=0.028843 union/lambda=0.028792 (sum-union)/sum=0.1800%
+K=12.7 n=2048 lambda=7.8745e-02 exact_sum/lambda=0.033216 union/lambda=0.033173 (sum-union)/sum=0.1307%
+K=20.16 n=8192 lambda=4.9606e-02 exact_sum/lambda=0.037644 union/lambda=0.037609 (sum-union)/sum=0.0933%
+K=50 n=125000 lambda=2.0000e-02 exact_sum/lambda=0.045040 union/lambda=0.045019 (sum-union)/sum=0.0450%

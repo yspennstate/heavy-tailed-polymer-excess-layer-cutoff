@@ -1,0 +1,1 @@
+configurations 256 length 12 full configuration value 8681/256

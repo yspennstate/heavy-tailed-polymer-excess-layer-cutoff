@@ -1,0 +1,14 @@
+z=1 beta=2 alpha=6 closed=0.05541881982 quad=0.05541883972
+z=0.3 beta=0.5 alpha=5.2 closed=0.03073050655 quad=0.03073051758
+z=3 beta=1 alpha=9 closed=2.218872286e-06 quad=2.218873083e-06
+z=1 beta=1 alpha=1.2 closed=0.7271405835 quad=0.7271436565
+I(1;beta=2,alpha=6)=0.0554188198218
+K=5.04 n=128 lambda=1.984e-01 ratio=0.025127 ratio/I=0.4534 log(n)/K=0.963
+K=8 n=512 lambda=1.250e-01 ratio=0.028806 ratio/I=0.5198 log(n)/K=0.780
+K=12.7 n=2048 lambda=7.875e-02 ratio=0.033205 ratio/I=0.5992 log(n)/K=0.600
+K=20.16 n=8192 lambda=4.961e-02 ratio=0.037641 ratio/I=0.6792 log(n)/K=0.447
+K=50 n=125000 lambda=2.000e-02 ratio=0.045039 ratio/I=0.8127 log(n)/K=0.235
+K=100 n=1000000 lambda=1.000e-02 ratio=0.049025 ratio/I=0.8846 log(n)/K=0.138
+K=200 n=8000000 lambda=5.000e-03 ratio=0.051599 ratio/I=0.9311 log(n)/K=0.079
+K=400 n=64000000 lambda=2.500e-03 ratio=0.053217 ratio/I=0.9603 log(n)/K=0.045
+K=1000 n=1000000000 lambda=1.000e-03 ratio=0.054388 ratio/I=0.9814 log(n)/K=0.021
